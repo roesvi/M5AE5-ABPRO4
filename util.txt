@@ -1,0 +1,3 @@
+//copiar y pegar en la consola para borrar el localStorage
+
+localStorage.removeItem('productos');

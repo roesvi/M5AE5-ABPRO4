@@ -1,0 +1,85 @@
+{
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Laptop Gamer Pro",
+      "precio": 1250000,
+      "stock": 15,
+      "imagen": "./assets/img/LaptopGamerPro.jpg",
+      "categoria": "Computación",
+      "descripcion": "Laptop de alto rendimiento para gaming",
+      "etiquetas": ["gaming", "rendimiento", "nvidia"]
+    },
+    {
+      "id": 2,
+      "nombre": "Smartphone Ultra",
+      "precio": 699990,
+      "stock": 8,
+      "imagen": "./assets/img/SmartphoneUltra.jpg",
+      "categoria": "Móviles",
+      "descripcion": "Smartphone de última generación con cámara de 108MP",
+      "etiquetas": ["smartphone", "ultima generacion", "108MP"]
+    },
+    {
+      "id": 3,
+      "nombre": "Monitor 4K 27''",
+      "precio": 299990,
+      "stock": 3,
+      "imagen": "./assets/img/Monitor4K27.jpg",
+      "categoria": "Monitores",
+      "descripcion": "Monitor de 4K con resolución 2560x1440",
+      "etiquetas": ["monitor", "4K", "2560x1440"]
+    },
+    {
+      "id": 4,
+      "nombre": "Teclado Mecánico RGB",
+      "precio": 49990,
+      "stock": 0,
+      "imagen": "./assets/img/TecladoMecanicoRGB.jpg",
+      "categoria": "Periféricos",
+      "descripcion": "Teclado mecánico con iluminación RGB",
+      "etiquetas": ["teclado", "mecanico", "rgb"]
+    },
+    {
+      "id": 5,
+      "nombre": "Mouse Inalámbrico",
+      "precio": 29990,
+      "stock": 1,
+      "imagen": "./assets/img/MouseInalambrico.jpg",
+      "categoria": "Periféricos",
+      "descripcion": "Mouse inalámbrico con sensor óptico",
+      "etiquetas": ["mouse", "inalambrico", "optico"]
+    },
+    {
+      "id": 6,
+      "nombre": "Auriculares Bluetooth",
+      "precio": 89990,
+      "stock": 12,
+      "imagen": "./assets/img/AuricularesBluetooth.jpg",
+      "categoria": "Audio",
+      "descripcion": "Auriculares Bluetooth con cancelación de ruido",
+      "etiquetas": ["auriculares", "bluetooth", "cancelacion de ruido"]
+    },
+    {
+      "id": 7,
+      "nombre": "Tablet 10'' Pro",
+      "precio": 399990,
+      "stock": 5,
+      "imagen": "./assets/img/Tablet10Pro.jpg",
+      "categoria": "Tablets",
+      "descripcion": "Tablet de 10'' con resolución 1920x1200",
+      "etiquetas": ["tablet", "10", "1920x1200"]
+    },
+    {
+      "id": 8,
+      "nombre": "Impresora Multifuncional",
+      "precio": 149990,
+      "stock": 0,
+      "imagen": "./assets/img/ImpresoraMultifuncional.jpg",
+      "categoria": "Impresión",
+      "descripcion": "Impresora multifuncional con impresión en color",
+      "etiquetas": ["impresora", "multifuncional", "color"]
+    }
+  ]
+}
+

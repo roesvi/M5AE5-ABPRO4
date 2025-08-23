@@ -1,0 +1,70 @@
+<!-- inventario.html -->
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tecno Chile - Administrador</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="./assets/css/styles.css">
+    </head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-laptop-code"></i>
+                    <h1>Tecno Chile - Administrador</h1>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-home">
+                        <i class="fas fa-home"></i>
+                        <span id="home" onclick="window.location.href = 'index.html'">Home</span>
+                    </button>
+                </div>  
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Administración de Productos</h2>
+        
+        <button id="btnNuevoProducto" class="btn">Nuevo Producto</button>
+        
+        <div id="formularioContainer" class="hidden">
+            <!-- Formulario se cargará aquí dinámicamente -->
+        </div>
+
+        <div class="filtros-inventario" style="margin: 20px 0;">
+            <label for="filtroCategoria">Filtrar por categoría:</label>
+            <select id="filtroCategoria" name="filtroCategoria">
+                <option value="todas">Todas</option>
+                <!-- Categorías se cargarán dinámicamente -->
+            </select>
+        </div>
+        
+        <table class="inventario-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Precio</th>
+                    <th>Categoría</th>
+                    <th>Stock</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="inventarioBody">
+                <!-- Productos cargados dinámicamente -->
+            </tbody>
+        </table>
+    </div>
+
+    <script type="module" src="./assets/js/inventario.js"></script>
+</body>
+</html>

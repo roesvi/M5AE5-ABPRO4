@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecno Chile - Carrito de Compras</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-laptop-code"></i>
+                    <h1>Tecno Chile</h1>
+                </div>
+                <div class="btn-group">
+                    <button class="btn">
+                        <i class="fa-solid fa-lock"></i>
+                        <span id="btnAdmin" onclick="window.location.href = 'inventario.html'">Admin</span>
+                    </button>
+                </div>  
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Soluciones Tecnológicas para Chile</h2>
+            <p>Encuentra los mejores productos tecnológicos al mejor precio</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">Nuestros Productos</h2>
+        <div class="filtros-container">
+            <div class="filtro">
+                <label for="filtroCategoria">Filtrar por categoría:</label>
+                <select id="filtroCategoria" name="filtroCategoria">
+                    <option value="todas">Todas</option>
+                    <!-- Categorías se cargarán dinámicamente -->
+                </select>
+            </div>
+
+            <div class="filtro">
+                <label for="filtroPrecio">Precio máximo: <span id="precioMaximoValor">$0</span></label>
+                <input type="range" id="filtroPrecio" min="0" max="1000000" step="10000">
+            </div>
+
+            <div class="filtro">
+                <label for="filtroTexto">Buscar:</label>
+                <input type="text" id="filtroTexto" placeholder="Nombre, descripción, etiquetas...">
+            </div>
+        </div>
+        <div id="productAlerts"></div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Productos se cargarán dinámicamente -->
+        </div>
+
+        <h2 class="section-title">Tu Carrito de Compras</h2>
+
+        <div class="cart-container" id="cartContainer">
+            <!-- Contenido del carrito se cargará dinámicamente -->
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tecno Chile</h3>
+                    <p>Líderes en tecnología en Chile desde 2010. Ofrecemos los mejores productos al mejor precio.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Providencia 1234, Santiago</p>
+                    <p><i class="fas fa-phone"></i> +56 2 2345 6789</p>
+                    <p><i class="fas fa-envelope"></i> contacto@tecnocl.cl</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horario</h3>
+                    <p>Lunes a Viernes: 9:00 - 20:00</p>
+                    <p>Sábado: 10:00 - 18:00</p>
+                    <p>Domingo: Cerrado</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Tecno Chile. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="./assets/js/script.js"></script>
+</body>
+
+</html>
