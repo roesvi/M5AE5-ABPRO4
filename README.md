@@ -2,12 +2,15 @@
 
 Este proyecto es una interfaz de e-commerce para una tienda de componentes de PC, desarrollada con tecnologías web estándar: HTML, CSS y JavaScript. La aplicación permite a los usuarios ver productos, agregarlos a un carrito de compras y simular un proceso de pago, con persistencia de datos a través del `localStorage` del navegador.
 
-## Requerimientos de la Actividad
+## Requerimientos de la Actividad - Explicación de la Implementación
 
-- La lectura del archivo JSON con los productos debe realizarse de forma asíncrona utilizando fetch().
-- La actualización del stock después de una compra debe simular una operación en un servidor mediante setTimeout() o el uso de async/await con fetch().
-- Al intentar comprar un producto sin stock, se debe mostrar un mensaje de error después de una verificación asíncrona.
-- La notificación por correo al responsable debe simularse con una función asíncrona, que represente una petición a un servidor de correo.
+1. XMLHttpRequest (XHR): Se implementó para obtener información adicional de productos (como ratings y reviews) y mostrarla en las tarjetas de producto.
+
+2. Fetch API: Se implementó para actualizar dinámicamente los precios y la disponibilidad de los productos.
+
+3. Interfaz de usuario: Se agregaron botones para probar ambas funcionalidades y una sección comparativa entre ambas tecnologías.
+
+4. Manejo de errores: Ambas implementaciones incluyen manejo de errores para fallos de conexión o respuestas no exitosas.
 
 ## ✨ Características Principales
 
@@ -37,6 +40,8 @@ Para ejecutar este proyecto localmente, solo necesitas un navegador web. No se r
 2. Si necesitas resetear los productos a su stock original, puedes usar el archivo `util.txt` que se encuentra en la carpeta raíz del proyecto. Copia el contenido del archivo y pega en la consola del navegador.
 
 ¡Y eso es todo! Ya puedes interactuar con la tienda online.
+
+
 
 ## Autor
 

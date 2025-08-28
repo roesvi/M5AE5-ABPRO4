@@ -22,7 +22,7 @@
                         <i class="fa-solid fa-lock"></i>
                         <span id="btnAdmin" onclick="window.location.href = 'inventario.html'">Admin</span>
                     </button>
-                </div>  
+                </div>
                 <div class="cart-icon" id="cartIcon">
                     <i class="fas fa-shopping-cart"></i>
                     <span class="cart-count" id="cartCount">0</span>
@@ -71,7 +71,31 @@
             <!-- Contenido del carrito se cargará dinámicamente -->
         </div>
     </div>
-
+    <!-- Agregar antes del cierre del container -->
+    <div class="api-comparison">
+        <h3 class="section-title">Comparación: XHR vs Fetch API</h3>
+        <div class="comparison-content">
+            <div class="comparison-item">
+                <h4>XMLHttpRequest (XHR)</h4>
+                <ul>
+                    <li><strong>Ventajas:</strong> Mayor compatibilidad con navegadores antiguos, mayor control sobre el
+                        proceso de request</li>
+                    <li><strong>Desventajas:</strong> Sintaxis más verbosa, API basada en eventos más compleja</li>
+                    <li><strong>Rendimiento:</strong> Similar a Fetch, pero con más overhead de código</li>
+                </ul>
+            </div>
+            <div class="comparison-item">
+                <h4>Fetch API</h4>
+                <ul>
+                    <li><strong>Ventajas:</strong> Sintaxis más limpia y moderna, uso de Promises, integración con
+                        async/await</li>
+                    <li><strong>Desventajas:</strong> Menor compatibilidad con navegadores antiguos, no cancela requests
+                        por defecto</li>
+                    <li><strong>Rendimiento:</strong> Similar a XHR pero con API más moderna y fácil de usar</li>
+                </ul>
+            </div>
+        </div>
+    </div>
     <footer>
         <div class="container">
             <div class="footer-content">

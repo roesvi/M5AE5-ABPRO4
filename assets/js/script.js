@@ -12,6 +12,286 @@ class Producto {
     }
 }
 
+// URL base de la API externa (usaremos una API de prueba)
+const API_BASE_URL = 'https://fakestoreapi.com';
+
+// Función para obtener datos usando XMLHttpRequest
+const obtenerDatosConXHR = (endpoint, callback) => {
+    return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        const url = `${API_BASE_URL}${endpoint}`;
+        
+        xhr.open('GET', url, true);
+        xhr.onload = function() {
+            if (xhr.status >= 200 && xhr.status < 300) {
+                try {
+                    const data = JSON.parse(xhr.responseText);
+                    callback(null, data);
+                    resolve(data);
+                } catch (error) {
+                    callback(error, null);
+                    reject(error);
+                }
+            } else {
+                const error = new Error(`HTTP error! status: ${xhr.status}`);
+                callback(error, null);
+                reject(error);
+            }
+        };
+        
+        xhr.onerror = function() {
+            const error = new Error('Error de red');
+            callback(error, null);
+            reject(error);
+        };
+        
+        xhr.send();
+    });
+};
+
+// Función para obtener datos usando Fetch API
+const obtenerDatosConFetch = async (endpoint) => {
+    try {
+        const response = await fetch(`${API_BASE_URL}${endpoint}`);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Error al obtener datos con fetch:', error);
+        throw error;
+    }
+};
+
+// Función para obtener información adicional de productos usando XHR
+const obtenerInformacionAdicionalXHR = () => {
+    console.log("Obteniendo información adicional con XHR...");
+    
+    obtenerDatosConXHR('/products', (error, data) => {
+        if (error) {
+            console.error('Error al obtener información adicional:', error);
+            mostrarErrorAPI();
+            return;
+        }
+        
+        // Procesar y mostrar información adicional
+        mostrarInformacionAdicional(data);
+    });
+};
+
+// Función para actualizar precios y disponibilidad usando Fetch
+const actualizarPreciosYDisponibilidad = async () => {
+    console.log("Actualizando precios y disponibilidad con Fetch...");
+    
+    try {
+        const data = await obtenerDatosConFetch('/products');
+        
+        // Actualizar productos con información de la API
+        actualizarProductosDesdeAPI(data);
+        
+    } catch (error) {
+        console.error('Error al actualizar precios y disponibilidad:', error);
+        mostrarErrorAPI();
+    }
+};
+
+// Función para mostrar información adicional en los productos
+const mostrarInformacionAdicional = (productosAPI) => {
+    const productCards = document.querySelectorAll('.product-card');
+    
+    productCards.forEach(card => {
+        const productId = card.querySelector('.add-to-cart')?.dataset.id;
+        if (!productId) return;
+        
+        const productoAPI = productosAPI.find(p => p.id.toString() === productId);
+        if (!productoAPI) return;
+        
+        // Agregar información adicional (rating) al card del producto
+        const ratingInfo = document.createElement('div');
+        ratingInfo.className = 'product-rating';
+        ratingInfo.innerHTML = `
+            <div class="rating-stars">
+                ${generarEstrellas(productoAPI.rating?.rate)}
+            </div>
+            <div class="rating-count">(${productoAPI.rating?.count} reviews)</div>
+        `;
+        
+        const productInfo = card.querySelector('.product-info');
+        if (productInfo) {
+            // Insertar después del precio
+            const priceElement = productInfo.querySelector('.product-price');
+            if (priceElement) {
+                priceElement.insertAdjacentElement('afterend', ratingInfo);
+            }
+        }
+    });
+};
+
+// Función para generar estrellas de rating
+const generarEstrellas = (rating) => {
+    if (!rating) return '';
+    
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = rating % 1 >= 0.5;
+    let starsHTML = '';
+    
+    for (let i = 1; i <= 5; i++) {
+        if (i <= fullStars) {
+            starsHTML += '<i class="fas fa-star"></i>';
+        } else if (i === fullStars + 1 && hasHalfStar) {
+            starsHTML += '<i class="fas fa-star-half-alt"></i>';
+        } else {
+            starsHTML += '<i class="far fa-star"></i>';
+        }
+    }
+    
+    return starsHTML;
+};
+
+// Función para actualizar productos con datos de la API
+const actualizarProductosDesdeAPI = (productosAPI) => {
+    productos.forEach((producto, index) => {
+        const productoAPI = productosAPI.find(p => p.title === producto.nombre || p.id === producto.id);
+        if (productoAPI) {
+            // Actualizar precio y stock con datos de la API (simulado)
+            // En una aplicación real, esto dependería de la estructura de la API
+            productos[index].precio = productoAPI.price * 1000; // Convertir a CLP aproximado
+            productos[index].stock = Math.floor(Math.random() * 20) + 1; // Stock aleatorio
+            
+            // Mostrar notificación de actualización
+            mostrarNotificacionActualizacion(producto.nombre);
+        }
+    });
+    
+    // Guardar productos actualizados y volver a renderizar
+    localStorage.setItem('productos', JSON.stringify(productos));
+    renderizarProductos();
+    renderizarCarrito();
+};
+
+// Función para mostrar notificación de actualización
+const mostrarNotificacionActualizacion = (nombreProducto) => {
+    const alertasContainer = document.getElementById("productAlerts");
+    
+    const alertaHTML = `
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i>
+            <div>
+                <strong>Actualizado:</strong> ${nombreProducto} - Precio y disponibilidad actualizados desde la API.
+            </div>
+        </div>
+    `;
+    
+    alertasContainer.insertAdjacentHTML('beforeend', alertaHTML);
+    
+    // Eliminar la notificación después de 5 segundos
+    setTimeout(() => {
+        const alerta = alertasContainer.querySelector('.alert-info');
+        if (alerta) {
+            alerta.remove();
+        }
+    }, 5000);
+};
+
+// Función para mostrar error de API
+const mostrarErrorAPI = () => {
+    const alertasContainer = document.getElementById("productAlerts");
+    
+    const alertaHTML = `
+        <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>
+                <strong>Error de conexión:</strong> No se pudieron obtener los datos actualizados de la API.
+            </div>
+        </div>
+    `;
+    
+    alertasContainer.insertAdjacentHTML('beforeend', alertaHTML);
+};
+
+// Función para mostrar mensaje de método API utilizado
+const mostrarMensajeAPI = (mensaje) => {
+    const alertasContainer = document.getElementById("productAlerts");
+    
+    const alertaHTML = `
+        <div class="alert alert-success api-method-message">
+            <i class="fas fa-info-circle"></i>
+            <div>
+                <strong>Método API:</strong> ${mensaje}
+            </div>
+        </div>
+    `;
+    
+    alertasContainer.insertAdjacentHTML('beforeend', alertaHTML);
+    
+    // Eliminar el mensaje después de 3 segundos
+    setTimeout(() => {
+        const mensaje = alertasContainer.querySelector('.api-method-message');
+        if (mensaje) {
+            mensaje.remove();
+        }
+    }, 3000);
+};
+
+// Agregar botones para probar ambas funcionalidades
+const agregarBotonesAPI = () => {
+    const filtrosContainer = document.querySelector('.filtros-container');
+    
+    if (!filtrosContainer) return;
+    
+    const botonesHTML = `
+        <div class="filtro">
+            <label>Obtener datos API:</label>
+            <div class="api-buttons">
+                <button id="btnXHR" class="api-btn">
+                    <i class="fas fa-code"></i> Usar XHR
+                </button>
+                <button id="btnFetch" class="api-btn">
+                    <i class="fas fa-sync-alt"></i> Usar Fetch
+                </button>
+            </div>
+        </div>
+    `;
+    
+    filtrosContainer.insertAdjacentHTML('beforeend', botonesHTML);
+    
+    // Agregar event listeners a los botones
+    document.getElementById('btnXHR').addEventListener('click', () => {
+        mostrarMensajeAPI('Obteniendo datos con XMLHttpRequest (XHR)');
+        obtenerInformacionAdicionalXHR();
+    });
+    document.getElementById('btnFetch').addEventListener('click', () => {
+        mostrarMensajeAPI('Obteniendo datos con Fetch API');
+        actualizarPreciosYDisponibilidad();
+    });
+};
+
+// Modificar el evento DOMContentLoaded para incluir la inicialización de los botones API
+document.addEventListener("DOMContentLoaded", () => {
+    // Asegurarse de que el código solo se ejecute en la página principal
+    if (document.getElementById('productsGrid')) {
+        cargarProductos(() => {
+            renderizarProductos();
+            renderizarCarrito();
+            inicializarFiltros();
+            inicializarEventListeners();
+            agregarBotonesAPI(); // Agregar botones para probar las APIs
+            
+            // Obtener información adicional automáticamente al cargar la página
+            obtenerInformacionAdicionalXHR();
+        });
+    }
+
+    // Configurar el botón de admin
+    const btnAdmin = document.getElementById('btnAdmin');
+    if (btnAdmin) {
+        btnAdmin.addEventListener('click', function() {
+            alert('Función de administración no implementada en este ejemplo.');
+        });
+    }
+});
+
 // Variables globales
 import { formatearMoneda } from './utils.js';
 
@@ -472,20 +752,3 @@ function renderizarCarrito() {
             });
         }
     };
-
-    document.addEventListener("DOMContentLoaded", () => {
-        // Asegurarse de que el código solo se ejecute en la página principal
-        if (document.getElementById('productsGrid')) {
-            cargarProductos(() => {
-                renderizarProductos();
-                renderizarCarrito();
-                inicializarFiltros();
-                inicializarEventListeners();
-            });
-        }
-
-        // Configurar el botón de admin
-        document.getElementById('btnAdmin').addEventListener('click', function() {
-            alert('Función de administración no implementada en este ejemplo.');
-        });
-    });
